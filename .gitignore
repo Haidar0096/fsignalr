@@ -34,3 +34,13 @@ build/
 # Misc
 /darwin/fsignalr/.swiftpm/
 **/.cxx/**
+.iai/
+
+# Files Flutter generates in the example app for iOS and macOS
+/example/ios/Flutter/Generated.xcconfig
+/example/ios/Flutter/ephemeral/
+/example/ios/Flutter/flutter_export_environment.sh
+/example/ios/Runner/GeneratedPluginRegistrant.h
+/example/ios/Runner/GeneratedPluginRegistrant.m
+/example/macos/Flutter/GeneratedPluginRegistrant.swift
+/example/macos/Flutter/ephemeral/
