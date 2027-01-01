@@ -25,6 +25,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
@@ -130,9 +131,11 @@ public class HubConnectionManagerImpl implements HubConnectionManager {
     }
 
     private void sendHubConnectionClosedMessage(Exception exception) {
+        // The exception is null on a normal stop, but also on an error that has no message. The
+        // message is empty when the server closes with an error code and gives no reason.
         final String exceptionMessage = Optional.ofNullable(exception)
-                .map(Throwable::getCause)
                 .map(Throwable::getMessage)
+                .filter(message -> !message.isEmpty())
                 .orElse("Unknown exception");
         final OnHubConnectionClosedMessage onHubConnectionClosedMessage =
                 new OnHubConnectionClosedMessage
@@ -189,7 +192,8 @@ public class HubConnectionManagerImpl implements HubConnectionManager {
                                         new OnMessageReceivedMessage
                                                 .Builder()
                                                 .setMethodName(handledHubMethod.getMethodName())
-                                                .setArgs(List.of(arg))
+                                                // the server can send null, which `List.of` rejects
+                                                .setArgs(Arrays.asList(arg))
                                                 .build(),
                                         NoOpVoidResult.INSTANCE
                                 )
@@ -205,7 +209,7 @@ public class HubConnectionManagerImpl implements HubConnectionManager {
                                         new OnMessageReceivedMessage
                                                 .Builder()
                                                 .setMethodName(handledHubMethod.getMethodName())
-                                                .setArgs(List.of(arg1, arg2))
+                                                .setArgs(Arrays.asList(arg1, arg2))
                                                 .build(),
                                         NoOpVoidResult.INSTANCE
                                 )

@@ -7,8 +7,8 @@ import androidx.annotation.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 import io.flutter.embedding.engine.plugins.FlutterPlugin;
 
@@ -18,7 +18,8 @@ import io.flutter.embedding.engine.plugins.FlutterPlugin;
 public class FsignalrPlugin implements FlutterPlugin, Messages.HubConnectionManagerNativeApi {
     private static long nextHubConnectionManagerCreationId = 1;
 
-    private final Map<Long, HubConnectionManager> hubConnectionManagers = new HashMap<>();
+    // Used from the main thread and from the background threads of the native api methods.
+    private final Map<Long, HubConnectionManager> hubConnectionManagers = new ConcurrentHashMap<>();
 
     private final Logger logger = LoggerFactory.getLogger(FsignalrPlugin.class);
 
@@ -156,7 +157,6 @@ public class FsignalrPlugin implements FlutterPlugin, Messages.HubConnectionMana
             entry.getValue().dispose();
         }
         hubConnectionManagers.clear();
-        nextHubConnectionManagerCreationId = 1;
         logger.info("Disposed all hub connection managers");
     }
 }

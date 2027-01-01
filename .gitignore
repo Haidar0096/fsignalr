@@ -40,6 +40,7 @@ build/
 /example/ios/Flutter/Generated.xcconfig
 /example/ios/Flutter/ephemeral/
 /example/ios/Flutter/flutter_export_environment.sh
+/example/ios/Podfile
 /example/ios/Runner/GeneratedPluginRegistrant.h
 /example/ios/Runner/GeneratedPluginRegistrant.m
 /example/macos/Flutter/GeneratedPluginRegistrant.swift
