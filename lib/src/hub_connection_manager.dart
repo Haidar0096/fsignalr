@@ -182,6 +182,7 @@ class HubConnectionManager implements HubConnectionManagerFlutterApi {
 
   /// Initializes the [HubConnectionManager] with the given parameters.
   /// Calling this method  more than once does nothing.
+  /// Throws if the initialization fails.
   /// - [handledHubMethods] : A list of hub methods that this instance can
   /// handle when received from the server.
   /// It is not obligatory to provide a handler using [onMessageReceivedCallback],
@@ -232,8 +233,11 @@ class HubConnectionManager implements HubConnectionManagerFlutterApi {
 
       _initialized = true;
       _initializationCompleter!.complete();
-    } catch (e) {
-      _initializationCompleter!.completeError(e);
+    } catch (e, stackTrace) {
+      _initializationCompleter!.completeError(e, stackTrace);
+      // Returning this future also listens to it, so the error reaches the
+      // caller and is not reported a second time as an unhandled error.
+      return _initializationCompleter!.future;
     }
   }
 

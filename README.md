@@ -132,8 +132,7 @@ Future<void> setUpConnection() async {
 - Currently only works on android
 - Currently only supports websocket transport and long polling as per
   the [official documentation](https://learn.microsoft.com/en-us/aspnet/core/signalr/java-client?view=aspnetcore-8.0#known-limitations)
-- Min Android sdk supported is
-  20 [reason](https://learn.microsoft.com/en-us/aspnet/core/signalr/java-client?view=aspnetcore-8.0#android-development-notes)
+- Min Android sdk supported is 24
 
 # Future Work
 - [ ] Add support for iOS
